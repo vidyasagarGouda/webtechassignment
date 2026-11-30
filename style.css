@@ -1,0 +1,228 @@
+:root {
+    --primary: #7e22ce;
+    --primary-dark: #581c87;
+    --highlight: #c026d3;
+    --accent: #fbbf24;
+    /* glowing purple / magenta aurora on black */
+    --bg: radial-gradient(ellipse 60% 55% at 80% 30%, rgba(124, 58, 237, 0.7), transparent 70%),
+          radial-gradient(ellipse 75% 45% at 45% 100%, rgba(217, 0, 255, 0.85), transparent 70%),
+          radial-gradient(ellipse 40% 40% at 10% 85%, rgba(168, 0, 200, 0.35), transparent 70%),
+          #05010d;
+    --card: #ffffff;
+    --text: #1f2937;
+    --border: #e5d5f0;
+    --main-gradient: linear-gradient(135deg, #05010d, #4c1d95, #c026d3);
+}
+
+body.dark {
+    --primary: #e9a8ff;
+    --primary-dark: #d946ef;
+    --highlight: #e879f9;
+    --card: #14061f;
+    --text: #f3e8ff;
+    --border: #3b1d52;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.6;
+    transition: color 0.3s;
+}
+
+header {
+    background: var(--main-gradient);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+header p {
+    margin: 8px 0 0;
+}
+
+nav {
+    background-color: #05010d;
+    text-align: center;
+    padding: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    padding-bottom: 4px;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+#themeBtn {
+    margin-left: 15px;
+    padding: 6px 12px;
+    font-size: 14px;
+    background: var(--accent);
+    color: #222;
+}
+
+.container,
+.home {
+    width: 85%;
+    max-width: 900px;
+    margin: 30px auto;
+    background-color: var(--card);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(192, 38, 211, 0.35);
+}
+
+.home {
+    text-align: center;
+}
+
+/* Round profile photo */
+.profile-pic {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 5px solid transparent;
+    background: linear-gradient(var(--card), var(--card)) padding-box,
+                var(--main-gradient) border-box;
+    box-shadow: 0 6px 18px rgba(192, 38, 211, 0.5);
+    margin-bottom: 10px;
+}
+
+.home h3 {
+    color: var(--primary);
+    font-size: 1.7rem;
+    margin: 10px 0;
+}
+
+.intro {
+    max-width: 600px;
+    margin: 0 auto 20px;
+}
+
+#greeting {
+    font-size: 1.2rem;
+    color: var(--highlight);
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+h2 {
+    color: var(--primary);
+    border-left: 5px solid var(--highlight);
+    padding-left: 10px;
+    margin-top: 30px;
+}
+
+h2:first-child {
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+th,
+td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: var(--main-gradient);
+    color: white;
+}
+
+.biodata th {
+    width: 30%;
+}
+
+tr:nth-child(even) td {
+    background-color: rgba(192, 38, 211, 0.07);
+}
+
+li {
+    margin: 8px 0;
+}
+
+button {
+    background: var(--main-gradient);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(192, 38, 211, 0.55);
+}
+
+footer {
+    background-color: #05010d;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .container,
+    .home {
+        width: 95%;
+        padding: 18px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+}
+
+@media print {
+    nav,
+    header,
+    footer,
+    button {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+
+    .container {
+        box-shadow: none;
+        width: 100%;
+    }
+}
